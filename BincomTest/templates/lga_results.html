@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LGA Results</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+
+    <h1>Sum of Results for an LGA</h1>
+
+    <form method="POST">
+        <label for="lga_id">Select LGA:</label>
+        <select name="lga_id" id="lga_id" required>
+            <option value="">-- Select LGA --</option>
+            {% for lga in lgas %}
+            <option value="{{ lga.lga_id }}">{{ lga.lga_name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Show Results</button>
+    </form>
+
+    <hr>
+
+    {% if results is not none %}
+    <h2>LGA Total Results</h2>
+
+    {% if results|length == 0 %}
+    <p>No results found for this LGA.</p>
+    {% else %}
+    <table border="1">
+        <tr>
+            <th>Party</th>
+            <th>Total Score</th>
+        </tr>
+        {% for row in results %}
+        <tr>
+            <td>{{ row.party_abbreviation }}</td>
+            <td>{{ row.total_score }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('home') }}" class="backBtn">Back</a>
+
+</body>
+
+</html>

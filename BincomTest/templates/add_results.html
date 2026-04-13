@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insert New Results</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+
+    <h1>Insert New Polling Unit Results</h1>
+
+    {% if message %}
+    <p>{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label for="polling_unit_id">Select Polling Unit:</label>
+        <select name="polling_unit_id" id="polling_unit_id" required>
+            <option value="">-- Select Polling Unit --</option>
+            {% for pu in polling_units %}
+            <option value="{{ pu.uniqueid }}">
+                {{ pu.polling_unit_name if pu.polling_unit_name else "Polling Unit " ~ pu.uniqueid }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        {% for party in parties %}
+        <label for="{{ party }}">{{ party }}:</label>
+        <input type="number" name="{{ party }}" id="{{ party }}" min="0">
+        <br><br>
+        {% endfor %}
+
+        <button type="submit">Submit Results</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('home') }}" class="backBtn">Back</a>
+
+</body>
+
+</html>

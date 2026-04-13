@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+    <title>Test</title>
+</head>
+
+<body>
+    <h1>Results</h1>
+    <div class="options">
+        <a href="{{ url_for('polling_unit') }}">
+            <div class="option">Results for a polling Unit</div>
+        </a>
+        <a href="{{ url_for('lga_results') }}">
+            <div class="option">Sum results for an LGA</div>
+        </a>
+        <a href="{{ url_for('add_results') }}">
+            <div class="option">Insert new results</div>
+        </a>
+    </div>
+
+
+
+</body>
+
+</html>
